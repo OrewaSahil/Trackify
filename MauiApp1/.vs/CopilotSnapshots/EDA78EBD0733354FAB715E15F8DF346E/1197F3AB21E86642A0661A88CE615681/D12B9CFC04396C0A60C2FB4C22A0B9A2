@@ -1,0 +1,116 @@
+﻿using MauiApp1.Database;
+using MauiApp1.Models;
+using System.Collections.ObjectModel;
+
+namespace MauiApp1.Views;
+
+public class ExpenseGroup : ObservableCollection<Expense>
+{
+    public string Month { get; }
+
+    public ExpenseGroup(string month, IEnumerable<Expense> expenses) : base(expenses)
+    {
+        Month = month;
+    }
+}
+
+public partial class HomePage : ContentPage
+{
+    private readonly ExpenseDatabase _db;
+    List<Expense> expenses = new();
+
+    public HomePage(ExpenseDatabase db)
+    {
+        InitializeComponent();
+        _db = db;
+    }
+
+    private async void AddBtn_Clicked(object sender, EventArgs e)
+    {
+        await AddBtn.ScaleTo(0.9, 80);
+        await AddBtn.ScaleTo(1, 80);
+
+        await Shell.Current.GoToAsync("//AddTab");
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (ExpenseList == null)
+            return; // prevents crash during design-time / hot reload
+
+        expenses = await _db.GetExpenses() ?? new List<Expense>();
+
+        var grouped = expenses
+            .GroupBy(x => x.Date.ToString("MMMM yyyy"))
+            .Select(g => new ExpenseGroup(g.Key, g.ToList()))
+            .ToList();
+
+        ExpenseList.ItemsSource = grouped;
+
+        var income = expenses.Where(x => x.Type == "Income").Sum(x => x.Amount);
+        var expense = expenses.Where(x => x.Type == "Expense").Sum(x => x.Amount);
+
+        BalanceLabel.Text = $"₹ {income - expense}";
+    }
+    private async void DeleteExpense(object sender, EventArgs e)
+    {
+        Expense expense = null;
+
+        if (sender is Button btn)
+            expense = btn.BindingContext as Expense;
+
+        if (sender is SwipeItem swipe)
+            expense = swipe.BindingContext as Expense;
+
+        if (expense == null)
+        {
+            await DisplayAlert("Error", "Item not found", "OK");
+            return;
+        }
+
+        await _db.DeleteExpense(expense);
+
+        expenses.Remove(expense);
+
+        var grouped = expenses
+            .GroupBy(x => x.Date.ToString("MMMM yyyy"))
+            .Select(g => new ExpenseGroup(g.Key, g.ToList()))
+            .ToList();
+
+        ExpenseList.ItemsSource = grouped;
+
+        double total = expenses.Sum(x =>
+            x.Type == "Income" ? x.Amount : -x.Amount);
+
+        BalanceLabel.Text = $"₹ {total}";
+    }
+    private void Search_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (expenses == null || !expenses.Any())
+            return;
+
+        var keyword = e.NewTextValue?.ToLower() ?? "";
+
+        List<Expense> filtered;
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            filtered = expenses;
+        }
+        else
+        {
+            filtered = expenses.Where(x =>
+                (x.Title ?? "").ToLower().Contains(keyword) ||
+                (x.Category ?? "").ToLower().Contains(keyword)
+            ).ToList();
+        }
+
+        var grouped = filtered
+            .GroupBy(x => x.Date.ToString("MMMM yyyy"))
+            .Select(g => new ExpenseGroup(g.Key, g.ToList()))
+            .ToList();
+
+        ExpenseList.ItemsSource = grouped;
+    }
+}

@@ -1,0 +1,16 @@
+<api type="debug" assembly-name="FFImageLoading.Maui" mvid="ff6aa07c2b184f6ea718b06c535c8ddf">
+  <java-to-managed>
+    <entry java-name="crc643d7034af174d7324/FFAnimatedDrawable" managed-name="FFImageLoading.Drawables.FFAnimatedDrawable, FFImageLoading.Maui" managed-type-token-id="33554470" />
+    <entry java-name="crc643d7034af174d7324/FFBitmapDrawable" managed-name="FFImageLoading.Drawables.FFBitmapDrawable, FFImageLoading.Maui" managed-type-token-id="33554471" />
+    <entry java-name="crc643d7034af174d7324/SelfDisposingBitmapDrawable" managed-name="FFImageLoading.Drawables.SelfDisposingBitmapDrawable, FFImageLoading.Maui" managed-type-token-id="33554474" />
+    <entry java-name="crc64642f8023aa683dcb/LRUCache" managed-name="FFImageLoading.Cache.LRUCache, FFImageLoading.Maui" managed-type-token-id="33554606" />
+    <entry java-name="crc64a518922fab5519f8/DroidImageView" managed-name="FFImageLoading.Maui.Platform.DroidImageView, FFImageLoading.Maui" managed-type-token-id="33554634" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc643d7034af174d7324/FFAnimatedDrawable" managed-name="FFImageLoading.Drawables.FFAnimatedDrawable, FFImageLoading.Maui" managed-type-token-id="33554470" />
+    <entry java-name="crc643d7034af174d7324/FFBitmapDrawable" managed-name="FFImageLoading.Drawables.FFBitmapDrawable, FFImageLoading.Maui" managed-type-token-id="33554471" />
+    <entry java-name="crc643d7034af174d7324/SelfDisposingBitmapDrawable" managed-name="FFImageLoading.Drawables.SelfDisposingBitmapDrawable, FFImageLoading.Maui" managed-type-token-id="33554474" />
+    <entry java-name="crc64642f8023aa683dcb/LRUCache" managed-name="FFImageLoading.Cache.LRUCache, FFImageLoading.Maui" managed-type-token-id="33554606" />
+    <entry java-name="crc64a518922fab5519f8/DroidImageView" managed-name="FFImageLoading.Maui.Platform.DroidImageView, FFImageLoading.Maui" managed-type-token-id="33554634" />
+  </managed-to-java>
+</api>

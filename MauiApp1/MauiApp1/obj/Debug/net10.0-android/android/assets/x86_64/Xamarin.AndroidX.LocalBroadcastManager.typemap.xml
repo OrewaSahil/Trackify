@@ -1,0 +1,8 @@
+<api type="debug" assembly-name="Xamarin.AndroidX.LocalBroadcastManager" mvid="53548ec94ea841288b1bffd5c662989d">
+  <java-to-managed>
+    <entry java-name="androidx/localbroadcastmanager/content/LocalBroadcastManager" managed-name="AndroidX.LocalBroadcastManager.Content.LocalBroadcastManager, Xamarin.AndroidX.LocalBroadcastManager" managed-type-token-id="33554435" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="androidx/localbroadcastmanager/content/LocalBroadcastManager" managed-name="AndroidX.LocalBroadcastManager.Content.LocalBroadcastManager, Xamarin.AndroidX.LocalBroadcastManager" managed-type-token-id="33554435" />
+  </managed-to-java>
+</api>

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiApp1.Views.AnalyticsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+    BackgroundColor="{AppThemeBinding Light=#cbd5e1, Dark=#0f172a}"
+    Title="Analytics">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- SCROLLABLE CONTENT -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- PAGE TITLE -->
+                <Label Text="Analytics"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#0f172a, Dark=White}"/>
+
+                <!-- MONTH PICKER — better design -->
+                <Frame CornerRadius="16"
+                       Padding="4,0"
+                       BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       HasShadow="True">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label Text="📅"
+                               FontSize="20"
+                               VerticalOptions="Center"
+                               Margin="12,0,0,0"/>
+                        <Picker Grid.Column="1"
+                                x:Name="MonthPicker"
+                                Title="Select Month"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                                TitleColor="#94a3b8"
+                                SelectedIndexChanged="MonthPicker_SelectedIndexChanged"/>
+                    </Grid>
+                </Frame>
+
+                <!-- SUMMARY CARDS — colorful -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                    <!-- Income — Soft Green -->
+                    <Frame Grid.Column="0"
+       CornerRadius="16"
+       Padding="0"
+       HasShadow="True"
+       BorderColor="Transparent">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#064e3b" Offset="0.0"/>
+                                <GradientStop Color="#065f46" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                        <VerticalStackLayout Spacing="4" Padding="12">
+                            <Label Text="📈" FontSize="18" HorizontalOptions="Center"/>
+                            <Label Text="Income"
+               FontSize="11"
+               TextColor="#6ee7b7"
+               HorizontalOptions="Center"/>
+                            <Label x:Name="IncomeLabel"
+               FontSize="14"
+               FontAttributes="Bold"
+               TextColor="#a7f3d0"
+               HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Expense — Soft Red -->
+                    <Frame Grid.Column="1"
+       CornerRadius="16"
+       Padding="0"
+       HasShadow="True"
+       BorderColor="Transparent">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#7f1d1d" Offset="0.0"/>
+                                <GradientStop Color="#991b1b" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                        <VerticalStackLayout Spacing="4" Padding="12">
+                            <Label Text="📉" FontSize="18" HorizontalOptions="Center"/>
+                            <Label Text="Expense"
+               FontSize="11"
+               TextColor="#fca5a5"
+               HorizontalOptions="Center"/>
+                            <Label x:Name="ExpenseLabel"
+               FontSize="14"
+               FontAttributes="Bold"
+               TextColor="#fecaca"
+               HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Net — Soft Blue/Purple -->
+                    <Frame Grid.Column="2"
+       CornerRadius="16"
+       Padding="0"
+       HasShadow="True"
+       BorderColor="Transparent">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#1e1b4b" Offset="0.0"/>
+                                <GradientStop Color="#312e81" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                        <VerticalStackLayout Spacing="4" Padding="12">
+                            <Label Text="💰" FontSize="18" HorizontalOptions="Center"/>
+                            <Label Text="Net"
+               FontSize="11"
+               TextColor="#a5b4fc"
+               HorizontalOptions="Center"/>
+                            <Label x:Name="NetLabel"
+               FontSize="14"
+               FontAttributes="Bold"
+               TextColor="#c7d2fe"
+               HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                </Grid>
+
+                <!-- PIE CHART -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="20"
+                       Padding="18"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="🥧"
+                                   FontSize="18"
+                                   VerticalOptions="Center"/>
+                            <Label Text="Income vs Expense"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+                        <lvc:PieChart x:Name="IncomeExpenseChart"
+                                      HeightRequest="230"
+                                      TooltipPosition="Top"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- CATEGORY CHART -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="20"
+                       Padding="18"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="📊"
+                                   FontSize="18"
+                                   VerticalOptions="Center"/>
+                            <Label Text="Category Breakdown"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+                        <lvc:CartesianChart x:Name="CategoryChart"
+                                            HeightRequest="260"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- SMART INSIGHT — better design -->
+                <Frame CornerRadius="18"
+       Padding="16"
+       HasShadow="True"
+       BackgroundColor="{AppThemeBinding Light=#f8fafc, Dark=#1e293b}"
+       BorderColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="💡" FontSize="18" VerticalOptions="Center"/>
+                            <Label Text="Smart Insights"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1"
+                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+                        <Label x:Name="InsightLabel"
+               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+               FontSize="14"
+               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- AI REPORT BUTTON — attractive -->
+                <Frame CornerRadius="18"
+                       Padding="0"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#6366f1" Offset="0.0"/>
+                            <GradientStop Color="#8b5cf6" Offset="0.5"/>
+                            <GradientStop Color="#06b6d4" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <Grid Padding="20,16">
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                                <Label Text="✦"
+                                       FontSize="20"
+                                       TextColor="White"
+                                       VerticalOptions="Center"/>
+                                <Label Text="AI Report Generator"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <Label Text="Get personalized insights powered by AI"
+                                   FontSize="12"
+                                   TextColor="#e0e7ff"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGenerateReport"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- LOADING OVERLAY -->
+        <Grid x:Name="LoadingOverlay"
+              Grid.RowSpan="2"
+              BackgroundColor="#80000000"
+              IsVisible="False"
+              ZIndex="10">
+            <VerticalStackLayout VerticalOptions="Center"
+                                  HorizontalOptions="Center"
+                                  Spacing="20">
+                <Image Source="loading.gif"
+                       WidthRequest="200"
+                       HeightRequest="200"
+                       Aspect="AspectFit"
+                       IsAnimationPlaying="True"/>
+                <ActivityIndicator IsRunning="True"
+                                   Color="#22c55e"
+                                   WidthRequest="50"
+                                   HeightRequest="50"/>
+                <Label Text="Analyzing your expenses..."
+                       TextColor="White"
+                       FontSize="16"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- AI REPORT BOTTOM SHEET -->
+        <Grid x:Name="ReportBottomSheet"
+              Grid.RowSpan="2"
+              IsVisible="False"
+              ZIndex="9">
+
+            <!-- Dark background tap to close -->
+            <BoxView BackgroundColor="#80000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="CloseReport"/>
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <!-- Bottom sheet content -->
+            <Frame x:Name="ReportSheetFrame"
+                   VerticalOptions="End"
+                   CornerRadius="28"
+                   Padding="0"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                   HeightRequest="500">
+                <VerticalStackLayout Spacing="0">
+
+                    <!-- Handle bar -->
+                    <BoxView WidthRequest="40"
+                             HeightRequest="4"
+                             CornerRadius="2"
+                             BackgroundColor="#94a3b8"
+                             HorizontalOptions="Center"
+                             Margin="0,12,0,0"/>
+
+                    <!-- Header -->
+                    <Grid Padding="20,16" ColumnDefinitions="*,Auto">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="✦"
+                                   FontSize="18"
+                                   TextColor="#6366f1"
+                                   VerticalOptions="Center"/>
+                            <Label Text="AI Report"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <!-- Close button -->
+                        <Button Grid.Column="1"
+                                Text="✕"
+                                FontSize="16"
+                                BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"
+                                TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                                CornerRadius="20"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                Padding="0"
+                                Clicked="CloseReport"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+
+                    <!-- Report content -->
+                    <ScrollView Padding="20" HeightRequest="380">
+                        <Label x:Name="ReportLabel"
+                               FontSize="15"
+                               LineBreakMode="WordWrap"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                               Text="Your AI report will appear here..."/>
+                    </ScrollView>
+
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+        <!-- BOTTOM NAVIGATION -->
+        <Grid Grid.Row="1"
+              HeightRequest="70"
+              BackgroundColor="Transparent"
+              ColumnDefinitions="*,*,*,*,*"
+              Padding="10,6">
+
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoHome"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="home1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Home" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="2">
+                <Image Source="charts1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Analytics" FontSize="12" TextColor="#818cf8"/>
+            </VerticalStackLayout>
+
+            <Grid Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button Text="+"
+                        x:Name="AddBtn"
+                        Clicked="AddBtn_Clicked"
+                        WidthRequest="60"
+                        HeightRequest="60"
+                        CornerRadius="30"
+                        FontSize="28"
+                        BackgroundColor="#6366f1"
+                        TextColor="White"
+                        Margin="0,-25,0,0"/>
+            </Grid>
+
+            <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoReport"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="reports.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Reports" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoSettings"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="settings1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Settings" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

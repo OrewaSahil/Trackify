@@ -1,0 +1,12 @@
+<api type="release" assembly-name="Xamarin.AndroidX.CoordinatorLayout" mvid="217082bf7cfc40ea84534e6db76cc1d1">
+  <module assembly-name="Xamarin.AndroidX.CoordinatorLayout" mvid="217082bf7cfc40ea84534e6db76cc1d1" mvid-bytes="v4JwIfx86kCEU05tt2zB0Q==">
+    <duplicates>
+      <entry java-name="androidx/coordinatorlayout/widget/CoordinatorLayout$Behavior" managed-type-name="AndroidX.CoordinatorLayout.Widget.CoordinatorLayout/BehaviorInvoker" token="33554473" />
+    </duplicates>
+    <types-scratch>
+      <entry key="androidx/coordinatorlayout/widget/CoordinatorLayout" java-name="androidx/coordinatorlayout/widget/CoordinatorLayout" managed-type-name="AndroidX.CoordinatorLayout.Widget.CoordinatorLayout" token="33554471" />
+      <entry key="androidx/coordinatorlayout/widget/CoordinatorLayout$Behavior" java-name="androidx/coordinatorlayout/widget/CoordinatorLayout$Behavior" managed-type-name="AndroidX.CoordinatorLayout.Widget.CoordinatorLayout/Behavior" token="33554472" />
+      <entry key="androidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams" java-name="androidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams" managed-type-name="AndroidX.CoordinatorLayout.Widget.CoordinatorLayout/LayoutParams" token="33554474" />
+    </types-scratch>
+  </module>
+</api>

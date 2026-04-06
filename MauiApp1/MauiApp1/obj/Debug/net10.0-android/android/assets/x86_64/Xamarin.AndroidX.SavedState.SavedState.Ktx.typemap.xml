@@ -1,0 +1,8 @@
+<api type="debug" assembly-name="Xamarin.AndroidX.SavedState.SavedState.Ktx" mvid="0057307706c94572b37139734cd584f0">
+  <java-to-managed>
+    <entry java-name="androidx/savedstate/ViewKt" managed-name="AndroidX.SavedState.ViewKt, Xamarin.AndroidX.SavedState.SavedState.Ktx" managed-type-token-id="33554435" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="androidx/savedstate/ViewKt" managed-name="AndroidX.SavedState.ViewKt, Xamarin.AndroidX.SavedState.SavedState.Ktx" managed-type-token-id="33554435" />
+  </managed-to-java>
+</api>

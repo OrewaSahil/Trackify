@@ -1,0 +1,13 @@
+﻿using MauiApp1.Database;
+using MauiApp1.Views;
+
+namespace MauiApp1;
+
+public partial class App : Application
+{
+    public App(AppShell shell)
+    {
+        InitializeComponent();
+        MainPage = new NavigationPage(new HomePage(new ExpenseDatabase()));
+    }
+}

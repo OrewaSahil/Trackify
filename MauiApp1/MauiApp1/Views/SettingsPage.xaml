@@ -1,0 +1,386 @@
+<ContentPage
+    x:Class="MauiApp1.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{AppThemeBinding Light=#cbd5e1, Dark=#0f172a}"
+    Title="Settings">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="Settings"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#0f172a, Dark=White}"/>
+
+                <!-- ACCOUNT -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="18" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="12">
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Image Source="user.png" WidthRequest="20" HeightRequest="20"/>
+                            <Label Text="Account"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+
+                        <Button x:Name="GoogleLoginBtn"
+                                Text="Sign in with Google"
+                                Clicked="OnGoogleLoginClicked"
+                                BackgroundColor="{AppThemeBinding Light=#6366F1, Dark=#334155}"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="48"/>
+
+                        <HorizontalStackLayout x:Name="UserInfoLayout"
+                                               IsVisible="False"
+                                               Spacing="12">
+                            <Frame WidthRequest="44"
+                                   HeightRequest="44"
+                                   CornerRadius="22"
+                                   Padding="0"
+                                   BackgroundColor="#22C55E"
+                                   HasShadow="False">
+                                <Label x:Name="UserInitialLabel"
+                                       Text="S"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            <Label x:Name="UserNameLabel"
+                                   Text="Sahil Kumar"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <Button x:Name="LogoutBtn"
+                                Text="Logout"
+                                IsVisible="False"
+                                Clicked="Logout_Clicked"
+                                BackgroundColor="#ef4444"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="44"
+                                FontAttributes="Bold"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- CLOUD SYNC -->
+                <Frame x:Name="CloudSyncFrame"
+                       IsVisible="False"
+                       BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="18" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="12">
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="☁️" FontSize="18"/>
+                            <Label Text="Cloud Sync"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0"
+                                    Text="↑ Backup"
+                                    Clicked="BackupNow_Clicked"
+                                    BackgroundColor="#3B82F6"
+                                    TextColor="White"
+                                    CornerRadius="12"
+                                    FontAttributes="Bold"
+                                    HeightRequest="46"/>
+                            <Button Grid.Column="1"
+                                    Text="↓ Restore"
+                                    Clicked="Restore_Clicked"
+                                    BackgroundColor="#22C55E"
+                                    TextColor="White"
+                                    CornerRadius="12"
+                                    FontAttributes="Bold"
+                                    HeightRequest="46"/>
+                        </Grid>
+
+                        <Label Text="Restoring overwrites local data with your latest cloud backup."
+                               FontSize="11"
+                               TextColor="#94a3b8"
+                               HorizontalTextAlignment="Center"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- PREFERENCES -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="18" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="4">
+
+                        <HorizontalStackLayout Spacing="8" Margin="0,0,0,8">
+                            <Image Source="prefrence.png" WidthRequest="20" HeightRequest="20"/>
+                            <Label Text="Preferences"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"
+                                 Margin="0,0,0,8"/>
+
+                        <!-- Dark Mode -->
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="Dark Mode"
+                                       FontSize="14"
+                                       TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"/>
+                                <Label Text="Switch between light and dark theme"
+                                       FontSize="11"
+                                       TextColor="#94a3b8"/>
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="1"
+                                    x:Name="DarkModeSwitch"
+                                    Toggled="DarkModeSwitch_Toggled"
+                                    OnColor="#6366f1"
+                                    VerticalOptions="Center"/>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"/>
+
+                        <!-- Notifications -->
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="Notifications"
+                                       FontSize="14"
+                                       TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"/>
+                                <Label Text="Daily reminder at 8 PM"
+                                       FontSize="11"
+                                       TextColor="#94a3b8"/>
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="1"
+                                    x:Name="NotificationSwitch"
+                                    Toggled="NotificationSwitch_Toggled"
+                                    OnColor="#6366f1"
+                                    VerticalOptions="Center"/>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"/>
+
+                        <!-- Currency -->
+                        <!-- Currency -->
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="Currency"
+               FontSize="14"
+               TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"/>
+                                <Label Text="Choose your preferred currency"
+               FontSize="11"
+               TextColor="#94a3b8"/>
+                            </VerticalStackLayout>
+
+                            <Frame Grid.Column="1"
+           BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"
+           CornerRadius="8"
+           Padding="0"
+           HasShadow="False"
+           BorderColor="Transparent"
+           VerticalOptions="Center">
+                                <Picker x:Name="CurrencyPicker"
+                BackgroundColor="Transparent"
+                TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                WidthRequest="90"
+                VerticalOptions="Center"
+                SelectedIndexChanged="CurrencyPicker_SelectedIndexChanged">
+                                    <Picker.Items>
+                                        <x:String>INR</x:String>
+                                        <x:String>USD</x:String>
+                                        <x:String>EUR</x:String>
+                                        <x:String>GBP</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Frame>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ABOUT & SUPPORT -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="18" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="4">
+
+                        <Label Text="About &amp; Support"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                               Margin="0,0,0,8"/>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"
+                                 Margin="0,0,0,8"/>
+
+                        <!-- About -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="About_Clicked"/>
+                            </Grid.GestureRecognizers>
+                            <Label Text="ℹ️" FontSize="18" VerticalOptions="Center"/>
+                            <Label Grid.Column="1"
+                                   Text="About this App"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"
+                                   Margin="12,0,0,0"/>
+                            <Label Grid.Column="2"
+                                   Text="›"
+                                   FontSize="18"
+                                   TextColor="#94a3b8"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"/>
+
+                        <!-- Contact -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Contact_Clicked"/>
+                            </Grid.GestureRecognizers>
+                            <Label Text="✉️" FontSize="18" VerticalOptions="Center"/>
+                            <Label Grid.Column="1"
+                                   Text="Contact Support"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"
+                                   Margin="12,0,0,0"/>
+                            <Label Grid.Column="2"
+                                   Text="›"
+                                   FontSize="18"
+                                   TextColor="#94a3b8"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"/>
+
+                        <!-- Share -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Share_Clicked"/>
+                            </Grid.GestureRecognizers>
+                            <Label Text="🔗" FontSize="18" VerticalOptions="Center"/>
+                            <Label Grid.Column="1"
+                                   Text="Share this App"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"
+                                   Margin="12,0,0,0"/>
+                            <Label Grid.Column="2"
+                                   Text="›"
+                                   FontSize="18"
+                                   TextColor="#94a3b8"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"/>
+
+                        <Label Text="Version 1.0.0"
+                               FontSize="12"
+                               TextColor="#94a3b8"
+                               HorizontalOptions="Center"
+                               Margin="0,8,0,0"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ADVANCED -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="18" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label Text="Advanced"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"/>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+
+                        <Button Text="Delete All Local Data"
+                                Clicked="ResetData_Clicked"
+                                BackgroundColor="#ef4444"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="46"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- BOTTOM NAV -->
+        <Grid Grid.Row="1"
+              HeightRequest="70"
+              BackgroundColor="Transparent"
+              ColumnDefinitions="*,*,*,*,*"
+              Padding="10,6">
+
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoHome"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="home1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Home" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoAnalytics"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="charts1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Analytics" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <Grid Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button Text="+" x:Name="AddBtn" Clicked="AddBtn_Clicked"
+                        WidthRequest="60" HeightRequest="60" CornerRadius="30"
+                        FontSize="28" BackgroundColor="#6366f1" TextColor="White"
+                        Margin="0,-25,0,0"/>
+            </Grid>
+
+            <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoReport"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="reports.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Reports" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoSettings"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="settings1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Settings" FontSize="12" TextColor="#818cf8"/>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

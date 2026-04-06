@@ -1,0 +1,7 @@
+<api type="release" assembly-name="Xamarin.AndroidX.CardView" mvid="cffcae60cb8d487a9211331e6d213516">
+  <module assembly-name="Xamarin.AndroidX.CardView" mvid="cffcae60cb8d487a9211331e6d213516" mvid-bytes="YK78z43LekiSETMebSE1Fg==">
+    <types-scratch>
+      <entry key="androidx/cardview/widget/CardView" java-name="androidx/cardview/widget/CardView" managed-type-name="AndroidX.CardView.Widget.CardView" token="33554443" />
+    </types-scratch>
+  </module>
+</api>

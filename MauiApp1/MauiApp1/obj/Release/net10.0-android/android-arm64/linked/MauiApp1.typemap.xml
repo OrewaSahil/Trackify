@@ -1,0 +1,10 @@
+<api type="release" assembly-name="MauiApp1" mvid="e2aafb70152f4f1285b4313aa9a7d879">
+  <module assembly-name="MauiApp1" mvid="e2aafb70152f4f1285b4313aa9a7d879" mvid-bytes="cPuq4i8VEk+FtDE6qafYeQ==">
+    <types-scratch>
+      <entry key="crc64e632a077a20c694c/MainActivity" java-name="crc64e632a077a20c694c/MainActivity" managed-type-name="MauiApp1.MainActivity" token="33554455" />
+      <entry key="crc64e632a077a20c694c/MainApplication" java-name="crc64e632a077a20c694c/MainApplication" managed-type-name="MauiApp1.MainApplication" token="33554456" />
+      <entry key="crc64e632a077a20c694c/WebAuthenticatorActivity" java-name="crc64e632a077a20c694c/WebAuthenticatorActivity" managed-type-name="MauiApp1.WebAuthenticatorActivity" token="33554457" />
+      <entry key="crc64e2862aff4a97f0b0/NotificationReceiver" java-name="crc64e2862aff4a97f0b0/NotificationReceiver" managed-type-name="MauiApp1.Platforms.Android.NotificationReceiver" token="33554528" />
+    </types-scratch>
+  </module>
+</api>

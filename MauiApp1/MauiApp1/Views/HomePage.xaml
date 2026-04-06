@@ -1,0 +1,330 @@
+﻿<ContentPage
+    x:Class="MauiApp1.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop
+                Color="{AppThemeBinding Light=#cbd5e1, Dark=#0f172a}"
+                Offset="0.0"/>
+            <GradientStop
+                Color="{AppThemeBinding Light=#cbd5e1, Dark=#020617}"
+                Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- MAIN GRID — same as AnalyticsPage -->
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- SCROLLABLE CONTENT -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- PAGE TITLE -->
+                <Label Text="Home"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#0f172a, Dark=White}"/>
+
+                <!-- BALANCE CARD — colorful -->
+                <Frame CornerRadius="24"
+                       Padding="0"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#6366f1" Offset="0.0"/>
+                            <GradientStop Color="#8b5cf6" Offset="0.5"/>
+                            <GradientStop Color="#06b6d4" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Frame.Background>
+
+                    <Grid Padding="24,20" ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Total Balance"
+                                   TextColor="#e0e7ff"
+                                   FontSize="14"/>
+                            <Label x:Name="BalanceLabel"
+                                   FontSize="36"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                        </VerticalStackLayout>
+
+                        <!-- Wallet icon -->
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center">
+                            <Label Text="💳"
+                                   FontSize="40"
+                                   VerticalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Frame>
+
+                <!-- INCOME / EXPENSE SUMMARY -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                    <!-- Income -->
+                    <Frame Grid.Column="0"
+                           CornerRadius="16"
+                           Padding="16"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                           HasShadow="True">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="📈" FontSize="24" VerticalOptions="Center"/>
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Income"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                                <Label x:Name="TotalIncomeLabel"
+                                       Text="₹0"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#22c55e"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!-- Expense -->
+                    <Frame Grid.Column="1"
+                           CornerRadius="16"
+                           Padding="16"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                           HasShadow="True">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="📉" FontSize="24" VerticalOptions="Center"/>
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Expense"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                                <Label x:Name="TotalExpenseLabel"
+                                       Text="₹0"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#ef4444"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                </Grid>
+
+                <!-- SEARCH BAR — better look -->
+                <Frame CornerRadius="16"
+                       Padding="4,0"
+                       BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       HasShadow="True">
+                    <SearchBar Placeholder="Search expenses..."
+                               BackgroundColor="Transparent"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                               PlaceholderColor="{AppThemeBinding Light=#94a3b8, Dark=#475569}"
+                               TextChanged="Search_TextChanged"/>
+                </Frame>
+
+                <!-- EXPENSE AREA -->
+                <Grid>
+
+                    <!-- EMPTY STATE -->
+                    <VerticalStackLayout x:Name="EmptyStateLayout"
+                                         IsVisible="False"
+                                         HorizontalOptions="Center"
+                                         VerticalOptions="Center"
+                                         Spacing="12"
+                                         Margin="0,40,0,0">
+                        <Image Source="kitty.gif"
+                               WidthRequest="150"
+                               HeightRequest="100"
+                               Aspect="AspectFit"
+                               IsAnimationPlaying="True"/>
+                        <Label Text="No expenses yet!"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                        <Label Text="Let's add your first expense 💸"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light=#64748b, Dark=#94a3b8}"/>
+                    </VerticalStackLayout>
+
+                    <!-- EXPENSE LIST -->
+                    <CollectionView x:Name="ExpenseList"
+                                    IsGrouped="True">
+
+                        <CollectionView.GroupHeaderTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding Month}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                                       Margin="0,8,0,4"/>
+                            </DataTemplate>
+                        </CollectionView.GroupHeaderTemplate>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <SwipeView Padding="0,4">
+
+                                    <SwipeView.RightItems>
+                                        <SwipeItems Mode="Execute">
+                                            <SwipeItem Text="Delete"
+                                                       BackgroundColor="#ef4444"
+                                                       Invoked="DeleteExpense"/>
+                                        </SwipeItems>
+                                    </SwipeView.RightItems>
+
+                                    <!-- EXPENSE ITEM — better design -->
+                                    <Frame Margin="0,2"
+                                           Padding="14"
+                                           CornerRadius="16"
+                                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                                           HasShadow="True">
+
+                                        <Grid ColumnDefinitions="Auto,*,Auto"
+                                              RowDefinitions="Auto,Auto">
+
+                                            <!-- ICON CIRCLE -->
+                                            <Frame Grid.RowSpan="2"
+                                                   WidthRequest="46"
+                                                   HeightRequest="46"
+                                                   CornerRadius="23"
+                                                   Padding="0"
+                                                   BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}"
+                                                   VerticalOptions="Center"
+                                                   Margin="0,0,12,0">
+                                                <Label Text="{Binding Icon}"
+                                                       FontSize="22"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center"/>
+                                            </Frame>
+
+                                            <!-- TITLE -->
+                                            <Label Grid.Column="1"
+                                                   Grid.Row="0"
+                                                   Text="{Binding Title}"
+                                                   FontAttributes="Bold"
+                                                   FontSize="15"
+                                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                                   LineBreakMode="TailTruncation"/>
+
+                                            <!-- CATEGORY -->
+                                            <Label Grid.Column="1"
+                                                   Grid.Row="1"
+                                                   Text="{Binding Category}"
+                                                   FontSize="12"
+                                                   TextColor="#94a3b8"
+                                                   Margin="0,2,0,0"/>
+
+                                            <!-- AMOUNT + DELETE -->
+                                            <VerticalStackLayout Grid.Column="2"
+                                                                  Grid.RowSpan="2"
+                                                                  VerticalOptions="Center"
+                                                                  Spacing="4">
+
+                                                <Label FontAttributes="Bold"
+                                                       FontSize="15"
+                                                       HorizontalOptions="End">
+                                                    <Label.Triggers>
+                                                        <!-- Amount label triggers mein ₹ ki jagah binding -->
+                                                        <DataTrigger TargetType="Label"
+             Binding="{Binding Type}"
+             Value="Expense">
+                                                            <Setter Property="TextColor" Value="#ef4444"/>
+                                                            <Setter Property="Text"
+            Value="{Binding Amount, StringFormat='- {0}'}"/>
+                                                        </DataTrigger>
+
+                                                        <DataTrigger TargetType="Label"
+             Binding="{Binding Type}"
+             Value="Income">
+                                                            <Setter Property="TextColor" Value="#22c55e"/>
+                                                            <Setter Property="Text"
+            Value="{Binding Amount, StringFormat='+ {0}'}"/>
+                                                        </DataTrigger>
+                                                    </Label.Triggers>
+                                                </Label>
+
+                                                <Button Text="🗑"
+                                                        FontSize="16"
+                                                        BackgroundColor="Transparent"
+                                                        Padding="0"
+                                                        HeightRequest="30"
+                                                        WidthRequest="30"
+                                                        HorizontalOptions="End"
+                                                        Clicked="DeleteExpense"/>
+                                            </VerticalStackLayout>
+
+                                        </Grid>
+                                    </Frame>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- BOTTOM NAVIGATION — same structure as AnalyticsPage -->
+        <Grid Grid.Row="1"
+              HeightRequest="70"
+              BackgroundColor="Transparent"
+              ColumnDefinitions="*,*,*,*,*"
+              Padding="10,6">
+
+            <VerticalStackLayout Grid.Column="0"
+                                  HorizontalOptions="Center"
+                                  Spacing="2">
+                <Image Source="home1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Home" FontSize="12" TextColor="#818cf8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1"
+                                  HorizontalOptions="Center"
+                                  Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoAnalytics"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="charts1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Analytics" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <Grid Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button Text="+"
+                        x:Name="AddBtn"
+                        Clicked="AddBtn_Clicked"
+                        WidthRequest="60"
+                        HeightRequest="60"
+                        CornerRadius="30"
+                        FontSize="28"
+                        BackgroundColor="#6366f1"
+                        TextColor="White"
+                        Margin="0,-25,0,0"/>
+            </Grid>
+
+            <VerticalStackLayout Grid.Column="3"
+                                  HorizontalOptions="Center"
+                                  Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoReport"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="reports.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Reports" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="4"
+                                  HorizontalOptions="Center"
+                                  Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoSettings"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="settings1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Settings" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

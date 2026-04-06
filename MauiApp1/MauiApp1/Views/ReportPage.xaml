@@ -1,0 +1,394 @@
+<ContentPage
+    x:Class="MauiApp1.Views.ReportPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{AppThemeBinding Light=#cbd5e1, Dark=#0f172a}"
+    Title="Report">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- PAGE TITLE -->
+                <Label Text="Reports"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#0f172a, Dark=White}"/>
+
+                <!-- MONTH SELECTOR -->
+                <Frame CornerRadius="16"
+                       Padding="4,0"
+                       BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       HasShadow="True">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label Text="📅"
+                               FontSize="20"
+                               VerticalOptions="Center"
+                               Margin="12,0,0,0"/>
+                        <Picker Grid.Column="1"
+                                x:Name="MonthPicker"
+                                Title="Select Month"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                                TitleColor="#94a3b8"
+                                SelectedIndexChanged="MonthPicker_SelectedIndexChanged"/>
+                    </Grid>
+                </Frame>
+
+                <!-- MONTHLY RESULT CARD -->
+                <Frame CornerRadius="24"
+                       Padding="0"
+                       HasShadow="True"
+                       BorderColor="Transparent">
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#1e1b4b" Offset="0.0"/>
+                            <GradientStop Color="#312e81" Offset="0.5"/>
+                            <GradientStop Color="#4338ca" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <VerticalStackLayout Spacing="6" Padding="20">
+                        <Label Text="Monthly Result"
+                               FontSize="13"
+                               TextColor="#a5b4fc"/>
+                        <Label x:Name="ResultLabel"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                        <Label x:Name="ResultAmountLabel"
+                               FontSize="36"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- SUMMARY CARDS -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                    <!-- Income -->
+                    <Frame Grid.Column="0"
+                           CornerRadius="16"
+                           Padding="0"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#064e3b" Offset="0.0"/>
+                                <GradientStop Color="#065f46" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                        <VerticalStackLayout Spacing="4" Padding="12">
+                            <Label Text="📈" FontSize="16" HorizontalOptions="Center"/>
+                            <Label Text="Income"
+                                   FontSize="11"
+                                   TextColor="#6ee7b7"
+                                   HorizontalOptions="Center"/>
+                            <Label x:Name="IncomeLabel"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#a7f3d0"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Expense -->
+                    <Frame Grid.Column="1"
+                           CornerRadius="16"
+                           Padding="0"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#7f1d1d" Offset="0.0"/>
+                                <GradientStop Color="#991b1b" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                        <VerticalStackLayout Spacing="4" Padding="12">
+                            <Label Text="📉" FontSize="16" HorizontalOptions="Center"/>
+                            <Label Text="Expense"
+                                   FontSize="11"
+                                   TextColor="#fca5a5"
+                                   HorizontalOptions="Center"/>
+                            <Label x:Name="ExpenseLabel"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#fecaca"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Savings -->
+                    <Frame Grid.Column="2"
+                           CornerRadius="16"
+                           Padding="0"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#1e1b4b" Offset="0.0"/>
+                                <GradientStop Color="#312e81" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                        <VerticalStackLayout Spacing="4" Padding="12">
+                            <Label Text="💰" FontSize="16" HorizontalOptions="Center"/>
+                            <Label Text="Savings"
+                                   FontSize="11"
+                                   TextColor="#a5b4fc"
+                                   HorizontalOptions="Center"/>
+                            <Label x:Name="SavingsLabel"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#c7d2fe"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                </Grid>
+
+                <!-- TOP 3 SPENDING CATEGORIES -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="20"
+                       Padding="16"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="12">
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="🏆" FontSize="18" VerticalOptions="Center"/>
+                            <Label Text="Top 3 Spending"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+
+                        <!-- Top 1 -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Frame WidthRequest="32" HeightRequest="32"
+                                   CornerRadius="16" Padding="0"
+                                   BackgroundColor="#fbbf24">
+                                <Label Text="1"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Grid.Column="1"
+                                   x:Name="Top1CategoryLabel"
+                                   Text="—"
+                                   TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0"/>
+                            <Label Grid.Column="2"
+                                   x:Name="Top1AmountLabel"
+                                   Text=""
+                                   FontAttributes="Bold"
+                                   TextColor="#ef4444"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+
+                        <!-- Top 2 -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Frame WidthRequest="32" HeightRequest="32"
+                                   CornerRadius="16" Padding="0"
+                                   BackgroundColor="#94a3b8">
+                                <Label Text="2"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Grid.Column="1"
+                                   x:Name="Top2CategoryLabel"
+                                   Text="—"
+                                   TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0"/>
+                            <Label Grid.Column="2"
+                                   x:Name="Top2AmountLabel"
+                                   Text=""
+                                   FontAttributes="Bold"
+                                   TextColor="#ef4444"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+
+                        <!-- Top 3 -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Frame WidthRequest="32" HeightRequest="32"
+                                   CornerRadius="16" Padding="0"
+                                   BackgroundColor="#92400e">
+                                <Label Text="3"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            <Label Grid.Column="1"
+                                   x:Name="Top3CategoryLabel"
+                                   Text="—"
+                                   TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0"/>
+                            <Label Grid.Column="2"
+                                   x:Name="Top3AmountLabel"
+                                   Text=""
+                                   FontAttributes="Bold"
+                                   TextColor="#ef4444"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- HIGHEST CATEGORY -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="20"
+                       Padding="16"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="6">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="🔥" FontSize="18" VerticalOptions="Center"/>
+                            <Label Text="Highest Spending"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+                        <Label x:Name="HighestCategoryLabel"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                               FontSize="15"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- MONTHLY SUMMARY -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="20"
+                       Padding="16"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="6">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="📋" FontSize="18" VerticalOptions="Center"/>
+                            <Label Text="Monthly Summary"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+                        <Label x:Name="SummaryLabel"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                               FontSize="14"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- INSIGHT -->
+                <Frame CornerRadius="18"
+                       Padding="16"
+                       HasShadow="True"
+                       BackgroundColor="{AppThemeBinding Light=#f8fafc, Dark=#1e293b}"
+                       BorderColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="💡" FontSize="18" VerticalOptions="Center"/>
+                            <Label Text="Insight"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{AppThemeBinding Light=#e2e8f0, Dark=#334155}"/>
+                        <Label x:Name="InsightLabel"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"
+                               FontSize="14"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- EXPORT BUTTONS -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Grid.Column="0"
+                            Text="📄 Export CSV"
+                            Clicked="ExportCsv_Clicked"
+                            BackgroundColor="#6366f1"
+                            TextColor="White"
+                            CornerRadius="14"
+                            HeightRequest="50"
+                            FontAttributes="Bold"/>
+                    <Button Grid.Column="1"
+                            Text="🖨 Export PDF"
+                            Clicked="ExportPdf_Clicked"
+                            BackgroundColor="#0f172a"
+                            TextColor="White"
+                            CornerRadius="14"
+                            HeightRequest="50"
+                            FontAttributes="Bold"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- BOTTOM NAVIGATION -->
+        <Grid Grid.Row="1"
+              HeightRequest="70"
+              BackgroundColor="Transparent"
+              ColumnDefinitions="*,*,*,*,*"
+              Padding="10,6">
+
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoHome"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="home1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Home" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoAnalytics"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="charts1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Analytics" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+            <Grid Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button Text="+"
+                        x:Name="AddBtn"
+                        Clicked="AddBtn_Clicked"
+                        WidthRequest="60"
+                        HeightRequest="60"
+                        CornerRadius="30"
+                        FontSize="28"
+                        BackgroundColor="#6366f1"
+                        TextColor="White"
+                        Margin="0,-25,0,0"/>
+            </Grid>
+
+            <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoReport"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="reports.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Reports" FontSize="12" TextColor="#818cf8"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="2">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoSettings"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="settings1.png" WidthRequest="32" HeightRequest="32"/>
+                <Label Text="Settings" FontSize="12" TextColor="#94a3b8"/>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>
