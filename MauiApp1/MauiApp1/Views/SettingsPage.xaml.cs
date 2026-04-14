@@ -133,8 +133,8 @@ public partial class SettingsPage : ContentPage
             "• Firebase Firestore — Cloud backup\n" +
             "• Google OAuth — Authentication\n" +
             "• LiveCharts2 — Charts & analytics\n" +
-            "• Open Router - AI Report " +
-            "• PdfSharpCore — PDF export\n\n" +
+            "• Gemini 2.5 Flash - AI Report\n" +
+            "• PdfSharpCore — PDF export\n" +
 
             "─────────────────────\n" +
             "👨‍💻 Developer:\n" +
@@ -204,7 +204,7 @@ public partial class SettingsPage : ContentPage
 
         if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(idToken))
         {
-            await DisplayAlert("Error", "Pehle login karo!", "OK");
+            await DisplayAlert("Error", "Log in first to use Restore!", "OK");
             return;
         }
 
@@ -216,7 +216,7 @@ public partial class SettingsPage : ContentPage
 
             if (success)
                 await DisplayAlert("Success",
-                    $"{expenses.Count} expenses cloud pe backup ho gaye!", "OK");
+                    $"{expenses.Count} expenses are Backed up on Cloud!", "OK");
             else
                 await DisplayAlert("Error", "Backup failed!", "OK");
         }

@@ -20,13 +20,14 @@ namespace MauiApp1
                 .UseMauiApp<App>()
                 .UseSkiaSharp()
                 .UseLiveCharts()
+                
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
             builder.Services.AddSingleton<ExpenseDatabase>();
-            builder.Services.AddSingleton<HomePage>();
+            builder.Services.AddTransient<App>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

@@ -19,8 +19,41 @@ public AddExpensePage(ExpenseDatabase db)
 
     private async void Save_Clicked(object sender, EventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(AmountEntry.Text))
+        // Title check
+        if (string.IsNullOrWhiteSpace(TitleEntry.Text))
+        {
+            await DisplayAlert("Error", "Please enter a title!", "OK");
             return;
+        }
+
+        // Amount check
+        if (string.IsNullOrWhiteSpace(AmountEntry.Text))
+        {
+            await DisplayAlert("Error", "Please enter an amount!", "OK");
+            return;
+        }
+
+        // Amount is a valid number ?
+        if (!double.TryParse(AmountEntry.Text, out double amount))
+        {
+            await DisplayAlert("Error", "Please enter a valid amount!", "OK");
+            return;
+        }
+
+        // if amount is negative or zero
+        if (amount <= 0)
+        {
+            await DisplayAlert("Error", "Amount must be greater than 0!", "OK");
+            return;
+        }
+
+        // Category check — only for Expense type, Income will be categorized as "Income" by default
+        if (TypePicker.SelectedItem?.ToString() == "Expense" &&
+            CategoryPicker.SelectedItem == null)
+        {
+            await DisplayAlert("Error", "Please select a category!", "OK");
+            return;
+        }
 
         var expense = new Expense
         {
@@ -28,21 +61,22 @@ public AddExpensePage(ExpenseDatabase db)
             Category = TypePicker.SelectedItem?.ToString() == "Income"
                 ? "Income"
                 : CategoryPicker.SelectedItem?.ToString(),
-            Amount = double.Parse(AmountEntry.Text),
+            Amount = amount,
             Date = DatePicker.Date,
             Type = TypePicker.SelectedItem?.ToString() ?? "Expense"
         };
 
         await _db.AddExpense(expense);
 
-        await DisplayAlert("Saved", "Expense added!", "OK");
+      
+        // ← BUDGET CHECK END
 
+        await DisplayAlert("Saved", "Expense added!", "OK");
         TitleEntry.Text = "";
         AmountEntry.Text = "";
         CategoryPicker.SelectedItem = null;
         TypePicker.SelectedIndex = 0;
         DatePicker.Date = DateTime.Now;
-
         await Navigation.PopAsync();
     }
 

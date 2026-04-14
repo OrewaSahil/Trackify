@@ -1,0 +1,159 @@
+<ContentPage
+    x:Class="MauiApp1.Views.BudgetPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{AppThemeBinding Light=#cbd5e1, Dark=#0f172a}"
+    Title="Budget Limits">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="Set Budget Limits"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#0f172a, Dark=White}"/>
+
+                <Label Text="Set monthly spending limit per category. You'll get a warning at 80% and an alert when exceeded."
+                       FontSize="13"
+                       TextColor="#94a3b8"
+                       LineBreakMode="WordWrap"/>
+
+                <!-- FOOD -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="16" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="🍔" FontSize="20" VerticalOptions="Center"/>
+                            <Label Text="Food"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <Frame CornerRadius="12" Padding="4,0"
+                               BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}">
+                            <Entry x:Name="FoodEntry"
+                                   Placeholder="Enter limit (0 = no limit)"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   PlaceholderColor="#94a3b8"/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- TRAVEL -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="16" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="✈️" FontSize="20" VerticalOptions="Center"/>
+                            <Label Text="Travel"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <Frame CornerRadius="12" Padding="4,0"
+                               BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}">
+                            <Entry x:Name="TravelEntry"
+                                   Placeholder="Enter limit (0 = no limit)"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   PlaceholderColor="#94a3b8"/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- SHOPPING -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="16" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="🛍️" FontSize="20" VerticalOptions="Center"/>
+                            <Label Text="Shopping"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <Frame CornerRadius="12" Padding="4,0"
+                               BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}">
+                            <Entry x:Name="ShoppingEntry"
+                                   Placeholder="Enter limit (0 = no limit)"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   PlaceholderColor="#94a3b8"/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- BILLS -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="16" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="📄" FontSize="20" VerticalOptions="Center"/>
+                            <Label Text="Bills"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <Frame CornerRadius="12" Padding="4,0"
+                               BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}">
+                            <Entry x:Name="BillsEntry"
+                                   Placeholder="Enter limit (0 = no limit)"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   PlaceholderColor="#94a3b8"/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ENTERTAINMENT -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                       CornerRadius="16" Padding="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="🎮" FontSize="20" VerticalOptions="Center"/>
+                            <Label Text="Entertainment"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <Frame CornerRadius="12" Padding="4,0"
+                               BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#334155}">
+                            <Entry x:Name="EntertainmentEntry"
+                                   Placeholder="Enter limit (0 = no limit)"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                   PlaceholderColor="#94a3b8"/>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- SAVE BUTTON -->
+                <Button Text="Save Budget Limits"
+                        Clicked="SaveBudget_Clicked"
+                        BackgroundColor="#6366f1"
+                        TextColor="White"
+                        CornerRadius="16"
+                        HeightRequest="54"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Close button -->
+        <Button Grid.Row="1"
+                Text="← Back"
+                Clicked="Back_Clicked"
+                BackgroundColor="Transparent"
+                TextColor="#6366f1"
+                FontAttributes="Bold"
+                HeightRequest="50"/>
+    </Grid>
+</ContentPage>

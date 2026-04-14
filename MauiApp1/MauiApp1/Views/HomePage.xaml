@@ -62,6 +62,17 @@
 
                     </Grid>
                 </Frame>
+                <!-- BUDGET BUTTON -->
+                <Button Text="💰 Set Budget Limits"
+        Clicked="SetBudget_Clicked"
+        BackgroundColor="{AppThemeBinding Light=#f1f5f9, Dark=#1e293b}"
+        TextColor="{AppThemeBinding Light=#6366f1, Dark=#818cf8}"
+        CornerRadius="14"
+        HeightRequest="44"
+        FontAttributes="Bold"
+        FontSize="14"
+        BorderColor="#6366f1"
+        BorderWidth="1.5"/>
 
                 <!-- INCOME / EXPENSE SUMMARY -->
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
@@ -165,6 +176,7 @@
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
                                 <SwipeView Padding="0,4">
+                                    
 
                                     <SwipeView.RightItems>
                                         <SwipeItems Mode="Execute">
@@ -180,6 +192,9 @@
                                            CornerRadius="16"
                                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
                                            HasShadow="True">
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="EditExpense_Tapped"/>
+                                        </Frame.GestureRecognizers>
 
                                         <Grid ColumnDefinitions="Auto,*,Auto"
                                               RowDefinitions="Auto,Auto">

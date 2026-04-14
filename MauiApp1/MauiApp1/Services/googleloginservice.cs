@@ -28,15 +28,15 @@ namespace MauiApp1.Services
                         PrefersEphemeralWebBrowserSession = false
                     });
 
-                // Step 1 — Google access token lo
+                // Step 1 — Get google access token
                 result.Properties.TryGetValue("access_token", out var accessToken);
                 Preferences.Set("IdToken", accessToken ?? "");
 
-                // Step 2 — Firebase ID token lo
+                // Step 2 — Get Firebse id token 
                 var firebaseToken = await GetFirebaseToken(accessToken ?? "");
                 Preferences.Set("FirebaseToken", firebaseToken ?? "");
 
-                // Step 3 — User info lo
+                // Step 3 — Get user info 
                 var httpClient = new HttpClient();
                 httpClient.DefaultRequestHeaders.Authorization =
                     new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
@@ -46,7 +46,7 @@ namespace MauiApp1.Services
 
                 var user = JsonSerializer.Deserialize<GoogleUser>(response);
 
-                // Step 4 — UserId save karo
+                // Step 4 — Save the USer id 
                 Preferences.Set("UserId", user?.sub ?? "");
 
                 return user;
@@ -63,7 +63,7 @@ namespace MauiApp1.Services
             }
         }
 
-        // Google token ko Firebase token mein convert karo
+        // conerting Google access token to Firebase ID token 
         private async Task<string?> GetFirebaseToken(string googleAccessToken)
         {
             try

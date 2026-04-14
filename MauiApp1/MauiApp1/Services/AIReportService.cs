@@ -1,60 +1,70 @@
-﻿using System.Text;
-using Newtonsoft.Json;
+﻿using System.Net.Http;
+using System.Text;
+using System.Text.Json;
 
-public class AIReportService
+namespace MauiApp1.Services
 {
-    private const string ApiKey = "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";
-
-    private static readonly HttpClient client = new HttpClient();
-
-    public async Task<string> GenerateReport(string prompt)
+    public class AIReportService
     {
-        try
+        private const string ApiKey = "AIzaSyDllys5JUYaF0gU73a-L6LrLPQQWD0PG4c";
+        // CHANGE KARO
+        private const string ApiUrl =
+     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+
+        public async Task<string> GenerateReport(string prompt)
         {
-            client.DefaultRequestHeaders.Clear();
-
-            client.DefaultRequestHeaders.Add("Authorization", $"Bearer {ApiKey}");
-            client.DefaultRequestHeaders.Add("HTTP-Referer", "http://localhost");
-            client.DefaultRequestHeaders.Add("X-Title", "ExpenseTracker");
-
-            var body = new
+            try
             {
-                model = "openrouter/free", // ⚡ faster
-                messages = new[]
+                var client = new HttpClient();
+                client.Timeout = TimeSpan.FromSeconds(30);
+
+                var payload = new
                 {
-                    new { role = "system", content = "You are a financial assistant." },
-                    new { role = "user", content = prompt }
-                }
-            };
+                    contents = new[]
+                    {
+                        new
+                        {
+                            parts = new[]
+                            {
+                                new { text = prompt }
+                            }
+                        }
+                    },
+                    generationConfig = new
+                    {
+                        temperature = 0.7,
+                        maxOutputTokens = 1024
+                    }
+                };
 
-            var json = JsonConvert.SerializeObject(body);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var json = JsonSerializer.Serialize(payload);
+                var content = new StringContent(
+                    json, Encoding.UTF8, "application/json");
 
-            var response = await client.PostAsync(
-                "https://openrouter.ai/api/v1/chat/completions",
-                content);
+                var response = await client.PostAsync(
+                    $"{ApiUrl}?key={ApiKey}", content);
 
-            var result = await response.Content.ReadAsStringAsync();
+                var responseBody = await response.Content.ReadAsStringAsync();
 
-            Console.WriteLine(result);
+                if (!response.IsSuccessStatusCode)
+                    return $"❌ Error: {response.ReasonPhrase}\n{responseBody}";
 
-            if (!response.IsSuccessStatusCode)
-            {
-                return $"❌ API Error: {response.StatusCode}\n{result}";
+                var data = JsonDocument.Parse(responseBody);
+                return data.RootElement
+                    .GetProperty("candidates")[0]
+                    .GetProperty("content")
+                    .GetProperty("parts")[0]
+                    .GetProperty("text")
+                    .GetString() ?? "No response";
             }
-
-            dynamic data = JsonConvert.DeserializeObject(result);
-
-            if (data == null || data.choices == null)
+            catch (TaskCanceledException)
             {
-                return "❌ Invalid AI response:\n" + result;
+                return "❌ Timeout. Please try again!";
             }
-
-            return data.choices[0].message.content;
-        }
-        catch (Exception ex)
-        {
-            return "❌ Exception: " + ex.Message;
+            catch (Exception ex)
+            {
+                return $"❌ Error: {ex.Message}";
+            }
         }
     }
 }

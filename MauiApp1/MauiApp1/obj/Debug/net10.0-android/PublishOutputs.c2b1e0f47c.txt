@@ -1,3 +1,0 @@
-C:\Users\Itachi\source\repos\MauiApp1\MauiApp1\bin\Debug\net10.0-android\publish\com.companyname.mauiapp1-Signed.apk
-C:\Users\Itachi\source\repos\MauiApp1\MauiApp1\bin\Debug\net10.0-android\publish\com.companyname.mauiapp1.apk
-C:\Users\Itachi\source\repos\MauiApp1\MauiApp1\bin\Debug\net10.0-android\publish\_Microsoft.Android.Resource.Designer.dll

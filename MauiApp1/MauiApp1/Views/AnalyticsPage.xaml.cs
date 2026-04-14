@@ -5,6 +5,7 @@ using LiveChartsCore.SkiaSharpView.Painting;
 using MauiApp1.Database;
 using MauiApp1.Helpers;
 using MauiApp1.Models;
+using MauiApp1.Services;
 using SkiaSharp;
 
 namespace MauiApp1.Views;

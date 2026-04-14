@@ -327,7 +327,7 @@
                     <Button Grid.Column="1"
                             Text="🖨 Export PDF"
                             Clicked="ExportPdf_Clicked"
-                            BackgroundColor="#0f172a"
+                            BackgroundColor="Indigo"
                             TextColor="White"
                             CornerRadius="14"
                             HeightRequest="50"

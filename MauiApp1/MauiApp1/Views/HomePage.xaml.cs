@@ -46,11 +46,13 @@ public partial class HomePage : ContentPage
         expenses = await _db.GetExpenses() ?? new List<Expense>();
 
         RefreshUI(expenses);
+        var balanceCard = (VisualElement)((VerticalStackLayout)
+        ((ScrollView)((Grid)Content).Children[0]).Content).Children[1];
+
 
 
         AddBtn.Scale = 0.8;
         await AddBtn.ScaleTo(1, 250, Easing.CubicOut);
-       
     }
     
 
@@ -92,6 +94,8 @@ public partial class HomePage : ContentPage
             EmptyStateLayout.IsVisible = false;
             ExpenseList.IsVisible = true;
         }
+        ExpenseList.Opacity = 0;
+        await ExpenseList.FadeTo(1, 300, Easing.CubicOut);
 
     }
 
@@ -164,5 +168,17 @@ public partial class HomePage : ContentPage
     async void GoReport(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new ReportPage(_db));
+    }
+    // SetBudget button handler 
+    private async void SetBudget_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new BudgetPage());
+    }
+    private async void EditExpense_Tapped(object sender, EventArgs e)
+    {
+        if (sender is Frame frame && frame.BindingContext is Expense expense)
+        {
+            await Navigation.PushAsync(new EditExpensePage(_db, expense));
+        }
     }
 }

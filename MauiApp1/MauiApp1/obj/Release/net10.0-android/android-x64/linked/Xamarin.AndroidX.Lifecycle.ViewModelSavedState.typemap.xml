@@ -1,7 +1,0 @@
-<api type="release" assembly-name="Xamarin.AndroidX.Lifecycle.ViewModelSavedState" mvid="b9c0344d7c5d47a2b41a8025f05b0241">
-  <module assembly-name="Xamarin.AndroidX.Lifecycle.ViewModelSavedState" mvid="b9c0344d7c5d47a2b41a8025f05b0241" mvid-bytes="TTTAuV18oke0GoAl8FsCQQ==">
-    <types-scratch>
-      <entry key="androidx/lifecycle/SavedStateHandle" java-name="androidx/lifecycle/SavedStateHandle" managed-type-name="AndroidX.Lifecycle.SavedStateHandle" token="33554434" />
-    </types-scratch>
-  </module>
-</api>

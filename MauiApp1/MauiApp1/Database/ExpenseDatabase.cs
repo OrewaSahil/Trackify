@@ -52,4 +52,9 @@ public class ExpenseDatabase
         await Init();
         return await _db.Table<Expense>().ToListAsync();
     }
+    public async Task<int> UpdateExpense(Expense expense)
+    {
+        await Init();
+        return await _db.UpdateAsync(expense);
+    }
 }

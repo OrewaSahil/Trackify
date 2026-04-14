@@ -1,0 +1,135 @@
+<ContentPage
+    x:Class="MauiApp1.Views.EditExpensePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{AppThemeBinding Light=#cbd5e1, Dark=#0f172a}"
+    Title="Edit Expense">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="Edit Expense"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#0f172a, Dark=White}"/>
+
+                <!-- TITLE -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Title"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                    <Frame CornerRadius="14" Padding="4,0"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                           HasShadow="True">
+                        <Entry x:Name="TitleEntry"
+                               Placeholder="e.g. Dinner, Salary..."
+                               PlaceholderColor="#94a3b8"
+                               TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                               BackgroundColor="Transparent"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- AMOUNT -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Amount"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                    <Frame CornerRadius="14" Padding="4,0"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                           HasShadow="True">
+                        <Entry x:Name="AmountEntry"
+                               Keyboard="Numeric"
+                               Placeholder="0.00"
+                               PlaceholderColor="#94a3b8"
+                               TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                               BackgroundColor="Transparent"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- CATEGORY + TYPE -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="6">
+                        <Label Text="Category"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                        <Frame CornerRadius="14" Padding="4,0"
+                               BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                               HasShadow="True">
+                            <Picker x:Name="CategoryPicker"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                    Title="Select">
+                                <Picker.Items>
+                                    <x:String>Food</x:String>
+                                    <x:String>Travel</x:String>
+                                    <x:String>Shopping</x:String>
+                                    <x:String>Bills</x:String>
+                                    <x:String>Entertainment</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Type"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                        <Frame CornerRadius="14" Padding="4,0"
+                               BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                               HasShadow="True">
+                            <Picker x:Name="TypePicker"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"
+                                    Title="Select"
+                                    SelectedIndexChanged="TypeChanged">
+                                <Picker.Items>
+                                    <x:String>Expense</x:String>
+                                    <x:String>Income</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <!-- DATE -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Date"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#475569, Dark=#94a3b8}"/>
+                    <Frame CornerRadius="14" Padding="12,4"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1e293b}"
+                           HasShadow="True">
+                        <DatePicker x:Name="DatePicker"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{AppThemeBinding Light=#1e293b, Dark=White}"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- UPDATE BUTTON -->
+                <Button Text="Update Expense"
+                        Clicked="Update_Clicked"
+                        BackgroundColor="#6366f1"
+                        TextColor="White"
+                        CornerRadius="16"
+                        HeightRequest="54"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Margin="0,8,0,0"/>
+
+                <!-- DELETE BUTTON -->
+                <Button Text="Delete Expense"
+                        Clicked="Delete_Clicked"
+                        BackgroundColor="#ef4444"
+                        TextColor="White"
+                        CornerRadius="16"
+                        HeightRequest="54"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
